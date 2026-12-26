@@ -6857,6 +6857,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 			try {
 				await mongoStorage.ensureCurriculumByYearMigrated();
 				const doc = await resolveStorage(req).getProdiContent();
+				await mongoStorage.restoreTeachingLabs(doc);
 				const result = doc.toObject
 					? doc.toObject()
 					: JSON.parse(JSON.stringify(doc));
