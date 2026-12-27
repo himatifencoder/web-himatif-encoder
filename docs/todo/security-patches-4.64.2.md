@@ -158,7 +158,7 @@
 ## Rollback
 
 ```bash
-cd D:/Adam_Project/hmps_new
+cd hmps_new
 git checkout main                      # balik ke v4.64.1 bersih
 # atau per-patch:
 git checkout main -- server/routes/chat.ts

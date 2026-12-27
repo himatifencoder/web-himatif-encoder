@@ -8,7 +8,7 @@
 ## 1. Konteks & otorisasi
 
 - **Pemilik proyek:** Sulthan Adam Rahmadi (mahasiswa, pengurus HIMATIF Encoder UIN Malang).
-- **Repo lokal:** `D:\Adam_Project\hmps_new`
+- **Repo lokal:** `hmps_new`
 - **Target live:** `https://himatif-encoder.com` (Express + React Vite + PostgreSQL, di belakang Cloudflare Tunnel)
 - **Remote:** `origin` = `github.com/himatifencoder/web-himatif-encoder.git`
 - **Otorisasi:** aplikasi milik user sendiri. Pentest dilakukan read-only atas permintaan eksplisit. Patch dikerjakan atas persetujuan eksplisit user.
@@ -56,7 +56,7 @@ c4387d9 fix(security): allowlist api-protection jadi exact/prefix/pattern
 ### Rollback
 
 ```bash
-cd D:/Adam_Project/hmps_new
+cd hmps_new
 git checkout main                      # batal total, kembali v4.64.1 bersih
 git checkout main -- <satu-file>       # cabut satu patch saja
 git diff main..HEAD --stat             # lihat semua perubahan
@@ -140,7 +140,7 @@ File: `ops/verify/verify-publish-regression.mts` dan `ops/verify/verify-drive-re
 (dipindah dari `scripts/` karena `scripts/` masuk `.gitignore`; `ops/` ter-track).
 
 ```bash
-cd D:/Adam_Project/hmps_new
+cd hmps_new
 npx tsx ops/verify/verify-publish-regression.mts
 npx tsx ops/verify/verify-drive-references.mts
 ```
@@ -197,7 +197,7 @@ Yang **belum dibuktikan:** publish berita baru dengan attachment Drive, lalu buk
 ### 6.4 Push & deploy — belum dilakukan
 
 ```bash
-cd D:/Adam_Project/hmps_new
+cd hmps_new
 git push -u origin security/patches-4.64.2   # branch, bukan main
 # lalu buka PR ke main, review, merge
 ```
@@ -240,7 +240,7 @@ Patch keamanan v4.64.2 sudah selesai ditulis di branch `security/patches-4.64.2`
 Baca `docs/todo/HANDOFF-security-4.64.2.md` ini sampai habis, lalu jalankan:
 
 ```bash
-cd D:/Adam_Project/hmps_new
+cd hmps_new
 git log --oneline main..HEAD          # lihat 12 commit yang belum di-push
 git diff main..HEAD --stat            # lihat file yang berubah
 npx tsx ops/verify/verify-publish-regression.mts   # konfirmasi 14/14
